@@ -1,0 +1,7 @@
+arm,phase,scheduler_step,graph_id,graph_stream,mix_count,projection_mix_device_streams,matching_bf16_rs
+fused,pre,7,63,59,8,[20],8
+fused,mixed,11,,,0,[],16
+fused,post,13,63,59,8,[20],8
+split,pre,4,63,59,0,[],16
+split,mixed,8,,,0,[],16
+split,post,10,63,59,0,[],16

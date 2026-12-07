@@ -1,0 +1,29 @@
+{
+  "nd_nk": {
+    "prep": {
+      "aclnnInplaceCopy_TransposeAiCore_Transpose": 1,
+      "aclnnNpuFormatCast_TransData_TransData": 1
+    },
+    "replay": {
+      "groups": 12,
+      "mix_invocations_per_group": 14
+    }
+  },
+  "nz_nk": {
+    "prep": {
+      "aclnnNpuFormatCast_TransData_TransData": 2,
+      "aclnnInplaceCopy_TransposeAiCore_Transpose": 1
+    },
+    "replay": {
+      "groups": 12,
+      "mix_invocations_per_group": 14
+    }
+  },
+  "nz_kn": {
+    "prep": {},
+    "replay": {
+      "groups": 12,
+      "mix_invocations_per_group": 14
+    }
+  }
+}

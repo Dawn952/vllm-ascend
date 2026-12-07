@@ -1,0 +1,17 @@
+rank,local_tokens,captured_tokens,arm
+2,40,48,split
+1,44,48,split
+3,36,48,split
+5,44,48,split
+6,40,48,split
+4,48,48,split
+7,36,48,split
+0,48,48,split
+7,36,48,fused
+4,48,48,fused
+6,40,48,fused
+5,44,48,fused
+3,36,48,fused
+1,44,48,fused
+0,48,48,fused
+2,40,48,fused

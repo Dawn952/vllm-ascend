@@ -1,0 +1,16 @@
+request,exact_first_32_tokens,exact_all_tokens,first_divergence_token,first_divergence_step,first_divergence_graph_mode,baseline_repeat_exact_tokens,private_vs_shared_exact_tokens,private_vs_shared_exact_logprobs
+decode-0,True,True,,,,True,True,True
+decode-1,True,True,,,,True,True,True
+decode-2,False,False,31,32,FULL,True,True,True
+decode-3,True,True,,,,True,True,True
+decode-4,True,False,75,76,FULL,True,True,True
+decode-5,True,True,,,,True,True,True
+decode-6,True,True,,,,True,True,True
+decode-7,True,True,,,,True,True,True
+decode-8,True,True,,,,True,True,True
+decode-9,True,True,,,,True,True,True
+decode-10,True,True,,,,True,True,True
+decode-11,True,True,,,,True,True,True
+prefill-0,True,True,,,,True,True,True
+prefill-1,True,True,,,,True,True,True
+prefill-2,True,True,,,,True,True,True

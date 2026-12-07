@@ -1,0 +1,6 @@
+revision,phase,topology,ranks,symmetric_allocation_count_per_rank,bytes_per_symmetric_allocation,hbm_delta_bytes_per_symmetric_allocation,total_observed_hbm_delta_mib_per_rank,metadata_allocation_count_per_rank,bytes_per_metadata_allocation
+818ab75bc39cfd8e7d0019801e4c06a9297cd0ef,decode,SP8,8,8,33562624,35651584,272.0,8,128
+818ab75bc39cfd8e7d0019801e4c06a9297cd0ef,decode,LocalTP8,8,8,33562624,35651584,272.0,8,128
+5f9752e4443b50b0bee512eb504768f9ab71c922,decode,SP8,8,1,33562624,35651584,34.0,1,128
+5f9752e4443b50b0bee512eb504768f9ab71c922,decode,LocalTP8,8,1,33562624,35651584,34.0,1,128
+5f9752e4443b50b0bee512eb504768f9ab71c922,prefill,SP8,8,1,33562624,35651584,34.0,1,128

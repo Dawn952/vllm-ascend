@@ -1,0 +1,17 @@
+revision,phase,topology,logical_or_graph_m,arm,device_mix_launches_rank0,min_fused_layers_across_ranks
+5f9752e4443b50b0bee512eb504768f9ab71c922,decode,SP8,32,fused,8,8
+5f9752e4443b50b0bee512eb504768f9ab71c922,decode,SP8,32,split,0,0
+5f9752e4443b50b0bee512eb504768f9ab71c922,decode,SP8,128,fused,8,8
+5f9752e4443b50b0bee512eb504768f9ab71c922,decode,SP8,128,split,0,0
+5f9752e4443b50b0bee512eb504768f9ab71c922,decode,SP8,384,fused,8,8
+5f9752e4443b50b0bee512eb504768f9ab71c922,decode,SP8,384,split,0,0
+5f9752e4443b50b0bee512eb504768f9ab71c922,decode,LocalTP8,32,fused,8,8
+5f9752e4443b50b0bee512eb504768f9ab71c922,decode,LocalTP8,32,split,0,0
+5f9752e4443b50b0bee512eb504768f9ab71c922,decode,LocalTP8,128,fused,8,8
+5f9752e4443b50b0bee512eb504768f9ab71c922,decode,LocalTP8,128,split,0,0
+5f9752e4443b50b0bee512eb504768f9ab71c922,decode,LocalTP8,384,fused,8,8
+5f9752e4443b50b0bee512eb504768f9ab71c922,decode,LocalTP8,384,split,0,0
+5f9752e4443b50b0bee512eb504768f9ab71c922,prefill,SP8,16384,fused,8,8
+5f9752e4443b50b0bee512eb504768f9ab71c922,prefill,SP8,16384,split,0,0
+5f9752e4443b50b0bee512eb504768f9ab71c922,prefill,SP8,16385,fused,1,1
+5f9752e4443b50b0bee512eb504768f9ab71c922,prefill,SP8,16385,split,0,0
