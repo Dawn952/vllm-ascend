@@ -28,3 +28,7 @@ A reduced-expert, eight-layer Kimi K3.1 fixture ran the experimental binary list
 [Experimental kernel source](experimental-kernel/) contains the three operator sources for the model and standalone campaign identified above. The experimental compiler included the public SHMEM source at revision `f196a88` with A5 UDMA and multi-instance support enabled. The test process provided symmetric source and inbox addresses before graph capture. The in-tree extension uses the existing HCCL/ACL IPC workspace and its build remains independently testable.
 
 The early-padding follow-up binary `f7d07b62e8437002a8b080da45da27e312753de8fa6455d5dfa174268e86a4a1` also reached 1.20× in the mean, P95, and every paired group across [all 906 points](rank8-early-padding-906-point.csv). Its minimum mean speedup was 1.215×. The replay-order data above report the separate fine-tail experiment.
+
+## Production IPC A/B
+
+The production IPC update retains the HCCL/ACL IPC setup and adds a packed Direct-UB branch for small Rank8 Decode, plus in-kernel bounds and zero padding for non-divisible Rank8 Prefill. [Same-host A/B](ipc-same-host-ab.csv) compares device durations from 12 profiled groups per binary and shape. The control is PR commit `2e2be67`. The production branch containing the optimization is commit `a3dbbfb`. The candidate A/B and final build contain identical device binary sections. The final build also passed all three Rank2/4/8 ACLGraph nightly cases. [Small Decode curve](ipc-small-decode-ab.png)
