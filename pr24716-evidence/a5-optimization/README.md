@@ -32,3 +32,9 @@ The early-padding follow-up binary `f7d07b62e8437002a8b080da45da27e312753de8fa64
 ## Production IPC A/B
 
 The production IPC update retains the HCCL/ACL IPC setup and adds a packed Direct-UB branch for small Rank8 Decode, plus in-kernel bounds and zero padding for non-divisible Rank8 Prefill. [Same-host A/B](ipc-same-host-ab.csv) compares device durations from 12 profiled groups per binary and shape. The control is PR commit `2e2be67`. The production branch containing the optimization is commit `a3dbbfb`. The candidate A/B and final build contain identical device binary sections. The final build also passed all three Rank2/4/8 ACLGraph nightly cases. [Small Decode curve](ipc-small-decode-ab.png)
+
+### Production full-shape and model replay
+
+The final Direct-UB IPC binary `7549709efb5f1e832886dd6ba6d4e929db502ce41d00b2c20a477c8edf52683b` completed all 906 Rank8 single-operator cases. Against the faster of the two baselines, 562 points reach 1.20× by mean, 607 by P95 and 489 in all 12 groups. All 906 mean latencies beat the CANN arm. The test retains weaker points against the full baseline. [Device CSV](ipc-rank8-906-point.csv) · [Small Decode](ipc-rank8-small-decode.png) · [Large Decode](ipc-rank8-large-decode.png) · [Prefill](ipc-rank8-prefill.png)
+
+The separate production model replay covers 48 Decode and 51 SP8 Prefill points with 12 timing pairs and 12 profiling pairs. All eight layers fused on all eight ranks. LocalTP8 M=384 reaches 1.053× and SP8 M=384 reaches 1.051× against full MM + RS. SP8 M=16,384 reaches 1.392×. [Model CSV](ipc-model-99-point.csv) · [LocalTP8 Decode](ipc-model-localtp8-decode.png) · [SP8 Decode](ipc-model-sp8-decode.png) · [SP8 Prefill](ipc-model-sp8-prefill.png)
