@@ -22,3 +22,9 @@ A reduced-expert, eight-layer Kimi K3.1 fixture ran the experimental binary list
 - LocalTP8 Decode M=384: 66.07 → 46.77 µs/layer (1.413×). SP8 at the same M: 65.41 → 45.24 µs/layer (1.446×).
 
 [99-point data](model-99-point.csv) · [LocalTP8 Decode](model-localtp8-decode.png) · [SP8 Decode](model-sp8-decode.png) · [SP8 Prefill](model-sp8-prefill.png) · [Large Decode sensitivity](decode-variant-deltas.png) · [Variant data](decode-variant-deltas.csv)
+
+## Source snapshot and second standalone run
+
+[Experimental kernel source](experimental-kernel/) contains the three operator sources for the model and standalone campaign identified above. The experimental compiler included the public SHMEM source at revision `f196a88` with A5 UDMA and multi-instance support enabled. The test process provided symmetric source and inbox addresses before graph capture. The in-tree extension uses the existing HCCL/ACL IPC workspace and its build remains independently testable.
+
+The early-padding follow-up binary `f7d07b62e8437002a8b080da45da27e312753de8fa6455d5dfa174268e86a4a1` also reached 1.20× in the mean, P95, and every paired group across [all 906 points](rank8-early-padding-906-point.csv). Its minimum mean speedup was 1.215×. The replay-order data above report the separate fine-tail experiment.
