@@ -1,0 +1,24 @@
+# A5 Rank8 O-projection optimization evidence
+
+The files in this directory describe an experimental build using a separately initialized SHMEM transport. Use the measurements below to evaluate its performance and the production PR's existing reports to evaluate its current build.
+
+## Single-operator comparison
+
+- Binary SHA-256: `03781e593eab05f97b28b584d0d3cd29183b091fec1a80553f59503a29fbd547`.
+- A5 Rank8, CANN 9.3.0.P257, BF16, 32 AIC / 64 AIV for the MIX kernel. Each point uses 12 interleaved groups after ACLGraph warmup, with 72 retained device invocations. The arms are full MM + RS, CANN `MatmulReduceScatterV2` (`comm_mode="ai_cpu"`), and the experimental MIX.
+- Each denominator uses the lower mean latency of the two reference paths at that shape. The full route uses `CCU_SCHED` and records the observed RS engine in the CSV. The experimental large-M path uses UDMA Mesh + CLOS.
+- All 906 shapes meet 1.20× in the mean, device P95 and all 12 paired groups. Decode covers every logical M from 1 to 768. The 138 Prefill and tail points extend to M=65,800.
+- The largest mean speedup, at logical M=474 (physical M=480), includes one unusually slow group in the full MM + RS arm. The mean speedup is 2.777× across all 12 groups and 1.648× when the same group is omitted from both arms. The files retain all 12 groups in the reported aggregates.
+- Separate same-host replay-order probes of the early-padding build recorded 1.198× at M=65,531 and 1.195× at M=65,534 with zero gap in one ordering. The two extra shapes are outside the 906-point suite. The diagnostic run also records 2 ms and 20 ms arm intervals outside the timed device window.
+
+[906-point data](rank8-906-point.csv) · [Speedup](rank8-speedup.png) · [Small Decode](rank8-small-decode.png) · [Large Decode](rank8-large-decode.png) · [Prefill](rank8-prefill.png) · [Replay-order data](prefill-tail-order.csv)
+
+## Model-layer comparison
+
+A reduced-expert, eight-layer Kimi K3.1 fixture ran the experimental binary listed above. Each point has 12 paired performance runs and 12 paired profiling runs. The metric is mean device time per O-projection layer on rank 0, including output copies and any actual TensorMove in the full MM + RS path. Route capture records confirm eight fused layers on all eight ranks. The charts show per-layer device latency.
+
+- SP8 and LocalTP8 Decode each cover physical M=32–768 in steps of 32. All 48 points reach 1.20× against full MM + RS, and 27 reach 1.40×.
+- SP8 Prefill covers 51 logical M around 4096–16384 using both aligned and short-tail cases. 50 of the 51 points reach 1.40× against full MM + RS.
+- LocalTP8 Decode M=384: 66.07 → 46.77 µs/layer (1.413×). SP8 at the same M: 65.41 → 45.24 µs/layer (1.446×).
+
+[99-point data](model-99-point.csv) · [LocalTP8 Decode](model-localtp8-decode.png) · [SP8 Decode](model-sp8-decode.png) · [SP8 Prefill](model-sp8-prefill.png) · [Large Decode sensitivity](decode-variant-deltas.png) · [Variant data](decode-variant-deltas.csv)
